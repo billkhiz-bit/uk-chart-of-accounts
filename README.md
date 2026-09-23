@@ -8,7 +8,7 @@ Machine-readable UK Chart of Accounts for Python. 166 standard nominal codes wit
 
 ## Why this exists
 
-There is no well-maintained, machine-readable UK Chart of Accounts on PyPI. US-centric libraries exist, but UK accounting has different nominal code ranges, VAT treatments (standard, reduced, zero-rated, exempt, outside scope), and HMRC-specific box mappings (CT600, VAT Return, FPS/RTI, CIS). This library fills that gap — designed for developers building UK accounting tools, bookkeeping automation, and AI-powered transaction categorisation.
+There is no well-maintained, machine-readable UK Chart of Accounts on PyPI. US-centric libraries exist, but UK accounting has different nominal code ranges, VAT treatments (standard, reduced, zero-rated, exempt, outside scope), and HMRC-specific box mappings (CT600, VAT Return, FPS/RTI, CIS). This library fills that gap. It is aimed at developers building UK accounting tools, bookkeeping automation, and AI-powered transaction categorisation.
 
 ## Install
 
@@ -29,6 +29,7 @@ account.name          # "Accountancy Fees"
 account.type          # AccountType.OVERHEAD
 account.vat           # VatRate.STANDARD
 account.vat_rate_pct  # 0.20
+account.description   # Plain-English notes, incl. VAT nuance (see below)
 account.debit_increase  # True (expenses increase on debit side)
 
 # Search
@@ -52,12 +53,54 @@ context = coa.to_prompt_context()
 data = coa.to_dict()
 ```
 
+## Descriptions
+
+Every one of the 166 accounts carries a plain-English description, and they
+record the reasoning rather than restating the name:
+
+```python
+coa.get(7602).description
+# "Bookkeeping, year-end accounts preparation, and corporation tax return
+#  work. Standard rated with VAT reclaimable. Personal tax work for
+#  directors is not deductible against company profits."
+
+coa.get(10).description
+# "New commercial property (under 3 years) is standard rated. Older property
+#  is exempt unless the seller has opted to tax. Residential property is
+#  exempt."
+```
+
+## LLM prompt export
+
+`to_prompt_context()` emits the chart as text you can drop straight into a
+model's context:
+
+```text
+UK Chart of Accounts
+========================================
+
+
+## Overhead
+  7000: Gross Wages [outside_scope]
+  7001: Directors Salaries [outside_scope]
+  7002: Directors Remuneration [outside_scope]
+  7003: Staff Salaries [outside_scope]
+  7004: Wages - Regular [outside_scope]
+  7005: Wages - Casual [outside_scope]
+  ...
+```
+
+Pass `types=` to keep the context small. The full chart is roughly 6,700
+characters; overheads alone are roughly 3,100. Descriptions are not included
+in this export, so read them from `account.description` where you need them.
+
 ## What's included
 
 - **166 nominal codes** - the standard UK chart (Fixed Assets through Control accounts)
 - **10 account types** - with double-entry rules (debit/credit increase direction)
 - **VAT treatments** - Standard (20%), Reduced (5%), Zero-rated, Exempt, Outside Scope
 - **HMRC box mappings** - CT600, VAT Return, FPS/RTI references where applicable
+- **Descriptions** - all 166 accounts, carrying the VAT reasoning rather than restating the name
 - **Tags** - searchable labels (motor, payroll, premises, insurance, etc.)
 - **LLM export** - `to_prompt_context()` formats the chart for AI/LLM prompts
 - **Zero dependencies** - pure Python, stdlib only
@@ -89,10 +132,10 @@ data = coa.to_dict()
 
 ## Contributing
 
-PRs welcome — particularly for:
+PRs welcome, particularly for:
 - Additional HMRC box mappings
 - VAT treatment corrections
-- Descriptions for accounts that lack them
+- Description refinements where HMRC guidance has moved on
 - Industry-specific code extensions
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for setup instructions and guidelines.
