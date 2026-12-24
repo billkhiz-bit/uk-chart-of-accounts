@@ -19,14 +19,14 @@ pip install pytest
 python -m pytest tests/ -v
 ```
 
-All 30 tests must pass before submitting a PR.
+All tests must pass before submitting a PR.
 
 ## What we're looking for
 
 **High priority:**
 - HMRC box mapping corrections or additions (CT600, VAT Return, FPS/RTI, CIS, P11D)
 - VAT treatment corrections (especially edge cases like opted-to-tax properties, reverse charge)
-- Descriptions for accounts that lack them (148 of 166 accounts could use one)
+- Rates and thresholds in descriptions that have moved on since they were written
 
 **Welcome:**
 - Industry-specific nominal code extensions (construction, medical, property)
@@ -47,7 +47,7 @@ Account(
     name="Accountancy Fees",
     type=AccountType.OVERHEAD,
     vat=VatRate.STANDARD,
-    hmrc_box="CT600 Box 46",          # optional
+    hmrc_box=None,                    # optional, e.g. "CT600 Box 145"; must exist on the current form
     tags=("professional",),           # optional, for searchability
     description="Explanation of VAT treatment or HMRC rules.",  # optional
 )

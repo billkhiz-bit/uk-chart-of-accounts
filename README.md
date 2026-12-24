@@ -65,9 +65,10 @@ coa.get(7602).description
 #  directors is not deductible against company profits."
 
 coa.get(10).description
-# "New commercial property (under 3 years) is standard rated. Older property
-#  is exempt unless the seller has opted to tax. Residential property is
-#  exempt."
+# "Exempt unless the seller has opted to tax or the commercial building is new
+#  (under 3 years old), when it is standard rated (20%). A developer's first
+#  sale of a new home, or of one converted from a non-residential building, is
+#  zero-rated; other residential sales are exempt."
 ```
 
 ## LLM prompt export
@@ -99,7 +100,7 @@ in this export, so read them from `account.description` where you need them.
 - **166 nominal codes** - the standard UK chart (Fixed Assets through Control accounts)
 - **10 account types** - with double-entry rules (debit/credit increase direction)
 - **VAT treatments** - Standard (20%), Reduced (5%), Zero-rated, Exempt, Outside Scope
-- **HMRC box mappings** - CT600, VAT Return, FPS/RTI references where applicable
+- **HMRC box mappings** - CT600, VAT Return, FPS/RTI references where applicable. CT600 boxes follow HMRC's April 2026 form
 - **Descriptions** - all 166 accounts, carrying the VAT reasoning rather than restating the name
 - **Tags** - searchable labels (motor, payroll, premises, insurance, etc.)
 - **LLM export** - `to_prompt_context()` formats the chart for AI/LLM prompts
@@ -126,8 +127,8 @@ in this export, so read them from `account.description` where you need them.
 |-----------|------|---------------|
 | Standard | 20% | Most expenses, sales |
 | Reduced | 5% | Domestic fuel/power |
-| Zero-rated | 0% | Books, postage |
-| Exempt | - | Insurance, bank charges, rent |
+| Zero-rated | 0% | Books, water |
+| Exempt | - | Insurance, bank charges, rent, Royal Mail postage |
 | Outside Scope | - | Wages, taxes, depreciation |
 
 ## Contributing

@@ -134,7 +134,7 @@ class TestAccountModel:
 
     def test_hmrc_box_set(self):
         corp_tax = self.coa.get(2110)
-        assert corp_tax.hmrc_box == "CT600 Box 86"
+        assert corp_tax.hmrc_box == "CT600 Box 528"
 
     def test_hmrc_box_not_set(self):
         stationery = self.coa.get(7502)
